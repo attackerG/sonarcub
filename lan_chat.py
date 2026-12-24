@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python31
 """
 LAN Chat - a tiny shared-password chat room for your local network.
 
