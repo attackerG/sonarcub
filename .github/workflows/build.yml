@@ -1,32 +1,29 @@
-
-name: Gitleaks Secret Scanner
+name: SonarQube Cloud Analysis
 
 on:
   push:
     branches:
       - main
-      - develop
+
   pull_request:
     branches:
       - main
-      - develop
-  workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
-  gitleaks:
-    name: Scan Repository for Secrets
+  sonarqube:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Run Gitleaks Scanner
-        uses: gitleaks/gitleaks-action@v3
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=YOUR_ORG_KEY
+            -Dsonar.projectKey=YOUR_PROJECT_KEY
