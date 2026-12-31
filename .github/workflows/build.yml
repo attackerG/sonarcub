@@ -3,10 +3,10 @@ name: Semgrep Security Scan
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
   workflow_dispatch:
 
@@ -22,10 +22,20 @@ jobs:
       image: semgrep/semgrep
 
     steps:
-      - name: Checkout Source Code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Run Semgrep Security Scan
+      # Upload findings to Semgrep dashboard
+      - name: Semgrep Dashboard Scan
         run: semgrep ci
         env:
           SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+      # Fail GitHub check when security findings exist
+      - name: Enforce Security Gate
+        if: always()
+        run: |
+          semgrep scan \
+            --config=p/security-audit \
+            --error \
+            .
